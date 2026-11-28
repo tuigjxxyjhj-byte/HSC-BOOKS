@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সাইন্স ঘর | HSC বিজ্ঞান সূত্র ও জ্ঞানমূলক প্রশ্ন ভাণ্ডার</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --math: #2563eb;
+      --physics: #7c3aed;
+      --chemistry: #059669;
+      --biology: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 20px;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .brand h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn:hover { background: var(--surface); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .btn-active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .search-box {
+      margin-bottom: 18px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .subject-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .subject-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .subject-btn {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+
+    .subject-btn.active[data-sub="math"] { background: #eff6ff; border-color: var(--math); color: var(--math); }
+    .subject-btn.active[data-sub="physics"] { background: #f5f3ff; border-color: var(--physics); color: var(--physics); }
+    .subject-btn.active[data-sub="chemistry"] { background: #ecfdf5; border-color: var(--chemistry); color: var(--chemistry); }
+    .subject-btn.active[data-sub="biology"] { background: #fffbeb; border-color: var(--biology); color: var(--biology); }
+
+    .paper-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .paper-btn {
+      padding: 7px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .paper-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .chapter-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--surface);
+      height: fit-content;
+    }
+
+    .chapter-list h3 {
+      font-size: 15px;
+      color: var(--muted);
+      padding: 6px 10px;
+      margin-bottom: 6px;
+    }
+
+    .chapter-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .chapter-item:hover { background: #e2e8f0; }
+
+    .chapter-item.active {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .content-area {
+      min-height: 400px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .badge-bio {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #fff;
+      transition: 0.15s;
+    }
+
+    .card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      padding: 4px 9px;
+      font-size: 13px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .icon-btn.bookmarked {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+      font-weight: 600;
+    }
+
+    .formula-box {
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+      font-size: 17px;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+
+    .note-text {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .qa-answer {
+      font-size: 16px;
+      color: #1e293b;
+      background: #fffbeb;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border-left: 3px solid var(--biology);
+      margin-top: 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 500px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .modal h3 { margin-bottom: 14px; font-size: 20px; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .form-group select, .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="brand">
+      <div class="brand-icon">সা</div>
+      <div>
+        <h1>সাইন্স ঘর</h1>
+        <p>HSC বিজ্ঞান সূত্র ও জীববিজ্ঞান জ্ঞানমূলক প্রশ্ন ভাণ্ডার</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="bookmarkFilterBtn" onclick="toggleBookmarkFilter()">★ গুরুত্বপূর্ণ (0)</button>
+      <button class="btn btn-primary" onclick="openModal()">+ নতুন যোগ করুন</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="যেকোনো সূত্র, অধ্যায় বা জীববিজ্ঞানের জ্ঞানমূলক প্রশ্ন খুঁজুন..." oninput="renderContent()">
+  </div>
+
+  <div class="subject-tabs">
+    <button class="subject-btn active" data-sub="math" onclick="selectSubject('math')">উচ্চতর গণিত</button>
+    <button class="subject-btn" data-sub="physics" onclick="selectSubject('physics')">পদার্থবিজ্ঞান</button>
+    <button class="subject-btn" data-sub="chemistry" onclick="selectSubject('chemistry')">রসায়ন</button>
+    <button class="subject-btn" data-sub="biology" onclick="selectSubject('biology')">জীববিজ্ঞান</button>
+  </div>
+
+  <div class="paper-tabs">
+    <button class="paper-btn active" data-paper="1" onclick="selectPaper('1')">১ম পত্র</button>
+    <button class="paper-btn" data-paper="2" onclick="selectPaper('2')">২য় পত্র</button>
+  </div>
+
+  <div class="layout">
+    <aside class="chapter-list">
+      <h3>অধ্যায়সমূহ</h3>
+      <div id="chapterContainer"></div>
+    </aside>
+
+    <section class="content-area">
+      <div class="section-header">
+        <h2 id="currentChapterTitle">অধ্যায়</h2>
+        <span class="badge" id="contentTypeBadge">প্রয়োজনীয় সূত্রাবলি</span>
+      </div>
+      <div id="cardsContainer"></div>
+    </section>
+  </div>
+</main>
+
+<!-- নতুন সূত্র বা প্রশ্ন যোগ করার মডাল -->
+<div class="modal-backdrop" id="addModal">
+  <div class="modal">
+    <h3>নতুন সূত্র বা জ্ঞানমূলক প্রশ্ন যোগ করুন</h3>
+    <div class="form-group">
+      <label>বিষয়</label>
+      <select id="mSubject" onchange="updateModalChapters()">
+        <option value="math">উচ্চতর গণিত</option>
+        <option value="physics">পদার্থবিজ্ঞান</option>
+        <option value="chemistry">রসায়ন</option>
+        <option value="biology">জীববিজ্ঞান (শুধু জ্ঞানমূলক)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>পত্র</label>
+      <select id="mPaper" onchange="updateModalChapters()">
+        <option value="1">১ম পত্র</option>
+        <option value="2">২য় পত্র</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>অধ্যায়</label>
+      <select id="mChapter"></select>
+    </div>
+    <div class="form-group">
+      <label id="mTitleLabel">সূত্রের নাম / শিরোনাম</label>
+      <input type="text" id="mTitle" placeholder="যেমন: দ্বিঘাত সমীকরণের মূল নির্ণয়">
+    </div>
+    <div class="form-group">
+      <label id="mBodyLabel">সূত্র (LaTeX বা সাধারণ টেক্সট)</label>
+      <textarea id="mBody" rows="3" placeholder="যেমন: $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$"></textarea>
+    </div>
+    <div class="form-group" id="mNoteGroup">
+      <label>সংক্ষিপ্ত ব্যাখ্যা / চলক পরিচিতি (ঐচ্ছিক)</label>
+      <input type="text" id="mNote" placeholder="যেমন: এখানে a ≠ 0">
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">বাতিল</button>
+      <button class="btn btn-primary" onclick="saveNewItem()">সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const curriculum = {
+    math: {
+      name: "উচ্চতর গণিত",
+      1: [
+        "অধ্যায় ১: ম্যাট্রিক্স ও নির্ণায়ক",
+        "অধ্যায় ২: ভেক্টর",
+        "অধ্যায় ৩: সরলরেখা",
+        "অধ্যায় ৪: বৃত্ত",
+        "অধ্যায় ৫: বিন্যাস ও সমাবেশ",
+        "অধ্যায় ৬: ত্রিকোণমিতিক অনুপাত",
+        "অধ্যায় ৭: সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত",
+        "অধ্যায় ৮: ফাংশন ও ফাংশনের লেখচিত্র",
+        "অধ্যায় ৯: অন্তরীকরণ",
+        "অধ্যায় ১০: যোগজীকরণ"
+      ],
+      2: [
+        "অধ্যায় ১: বাস্তব সংখ্যা ও অসমতা",
+        "অধ্যায় ২: যোগাশ্রয়ী প্রোগ্রাম",
+        "অধ্যায় ৩: জটিল সংখ্যা",
+        "অধ্যায় ৪: বহুপদী ও বহুপদী সমীকরণ",
+        "অধ্যায় ৫: দ্বিপদী বিস্তৃতি",
+        "অধ্যায় ৬: কনিক",
+        "অধ্যায় ৭: বিপরীত ত্রিকোণমিতিক ফাংশন",
+        "অধ্যায় ৮: স্থিতিবিদ্যা",
+        "অধ্যায় ৯: সমতলে বস্তুকণার গতি",
+        "অধ্যায় ১০: বিস্তার পরিমাপ ও সম্ভাবনা"
+      ]
+    },
+    physics: {
+      name: "পদার্থবিজ্ঞান",
+      1: [
+        "অধ্যায় ১: ভৌত জগৎ ও পরিমাপ",
+        "অধ্যায় ২: ভেক্টর",
+        "অধ্যায় ৩: গতিবিদ্যা",
+        "অধ্যায় ৪: নিউটনিয়ান বলবিদ্যা",
+        "অধ্যায় ৫: কাজ, শক্তি ও ক্ষমতা",
+        "অধ্যায় ৬: মহাকর্ষ ও অভিকর্ষ",
+        "অধ্যায় ৭: পদার্থের গাঠনিক ধর্ম",
+        "অধ্যায় ৮: পর্যায়বৃত্ত গতি",
+        "অধ্যায় ৯: তরঙ্গ",
+        "অধ্যায় ১০: আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব"
+      ],
+      2: [
+        "অধ্যায় ১: তাপগতিবিদ্যা",
+        "অধ্যায় ২: স্থির তড়িৎ",
+        "অধ্যায় ৩: চল তড়িৎ",
+        "অধ্যায় ৪: তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব",
+        "অধ্যায় ৫: তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ",
+        "অধ্যায় ৬: জ্যামিতিক আলোকবিজ্ঞান",
+        "অধ্যায় ৭: ভৌত আলোকবিজ্ঞান",
+        "অধ্যায় ৮: আধুনিক পদার্থবিজ্ঞানের সূচনা",
+        "অধ্যায় ৯: পরমাণুর মডেল এবং নিউক্লিয়ার পদার্থবিজ্ঞান",
+        "অধ্যায় ১০: সেমিকন্ডাক্টর ও ইলেকট্রনিক্স",
+        "অধ্যায় ১১: জ্যোতির্বিজ্ঞান"
+      ]
+    },
+    chemistry: {
+      name: "রসায়ন",
+      1: [
+        "অধ্যায় ১: ল্যাবরেটরির নিরাপদ ব্যবহার",
+        "অধ্যায় ২: গুণগত রসায়ন",
+        "অধ্যায় ৩: মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন",
+        "অধ্যায় ৪: রাসায়নিক পরিবর্তন",
+        "অধ্যায় ৫: কর্মমুখী রসায়ন"
+      ],
+      2: [
+        "অধ্যায় ১: পরিবেশ রসায়ন",
+        "অধ্যায় ২: জৈব রসায়ন",
+        "অধ্যায় ৩: পরিমাণগত রসায়ন",
+        "অধ্যায় ৪: তড়িৎ রসায়ন",
+        "অধ্যায় ৫: অর্থনৈতিক রসায়ন"
+      ]
+    },
+    biology: {
+      name: "জীববিজ্ঞান",
+      1: [
+        "অধ্যায় ১: কোষ ও এর গঠন",
+        "অধ্যায় ২: কোষ বিভাজন",
+        "অধ্যায় ৩: কোষ রসায়ন",
+        "অধ্যায় ৪: অণুজীব",
+        "অধ্যায় ৫: শৈবাল ও ছত্রাক",
+        "অধ্যায় ৬: ব্রায়োফাইটা ও টেরিডোফাইটা",
+        "অধ্যায় ৭: নগ্নবীজী ও আবৃতবীজী উদ্ভিদ",
+        "অধ্যায় ৮: টিস্যু ও টিস্যুতন্ত্র",
+        "অধ্যায় ৯: উদ্ভিদ শারীরতত্ত্ব",
+        "অধ্যায় ১০: উদ্ভিদ প্রজনন",
+        "অধ্যায় ১১: জীবপ্রযুক্তি",
+        "অধ্যায় ১২: জীবের পরিবেশ, বিস্তার ও সংরক্ষণ"
+      ],
+      2: [
+        "অধ্যায় ১: প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস",
+        "অধ্যায় ২: প্রাণীর পরিচিতি (হাইড্রা, ঘাসফড়িং, রুই মাছ)",
+        "অধ্যায় ৩: মানব শারীরতত্ত্ব: পরিপাক ও শোষণ",
+        "অধ্যায় ৪: মানব শারীরতত্ত্ব: রক্ত ও সঞ্চালন",
+        "অধ্যায় ৫: মানব শারীরতত্ত্ব: শ্বাসক্রিয়া ও শ্বসন",
+        "অধ্যায় ৬: মানব শারীরতত্ত্ব: বর্জ্য ও নিষ্কাশন",
+        "অধ্যায় ৭: মানব শারীরতত্ত্ব: চলন ও অঙ্গচালনা",
+        "অধ্যায় ৮: মানব শারীরতত্ত্ব: সমন্বয় ও নিয়ন্ত্রণ",
+        "অধ্যায় ৯: মানব জীবনের ধারাবাহিকতা",
+        "অধ্যায় ১০: মানবদেহের প্রতিরক্ষা",
+        "অধ্যায় ১১: জিনতত্ত্ব ও বিবর্তন",
+        "অধ্যায় ১২: প্রাণীর আচরণ"
+      ]
+    }
+  };
+
+  const defaultData = [
+    // উচ্চতর গণিত ১ম পত্র
+    { id: "m1-1", sub: "math", paper: "1", ch: 0, title: "বিপরীত ম্যাট্রিক্স (Inverse Matrix)", body: "$$A^{-1} = \\frac{1}{|A|} \\text{Adj}(A)$$", note: "যেখানে $|A| \\neq 0$ (অব্যতিক্রমী ম্যাট্রিক্স)।" },
+    { id: "m1-2", sub: "math", paper: "1", ch: 2, title: "দুইটি বিন্দুর মধ্যবর্তী দূরত্ব", body: "$$d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$", note: "$(x_1, y_1)$ ও $(x_2, y_2)$ বিন্দুদ্বয়ের দূরত্ব।" },
+    { id: "m1-3", sub: "math", paper: "1", ch: 2, title: "দুইটি সরলরেখার মধ্যবর্তী কোণ", body: "$$\\tan\\theta = \\pm \\frac{m_1 - m_2}{1 + m_1 m_2}$$", note: "$m_1$ ও $m_2$ রেখাদ্বয়ের ঢাল।" },
+    { id: "m1-4", sub: "math", paper: "1", ch: 3, title: "বৃত্তের সাধারণ সমীকরণ", body: "$$x^2 + y^2 + 2gx + 2fy + c = 0$$", note: "কেন্দ্র $(-g, -f)$ এবং ব্যাসার্ধ $r = \\sqrt{g^2 + f^2 - c}$।" },
+    { id: "m1-5", sub: "math", paper: "1", ch: 8, title: "অন্তরীকরণের মৌলিক সূত্র", body: "$$\\frac{d}{dx}(x^n) = n x^{n-1}$$", note: "যেখানে $n$ যেকোনো বাস্তব সংখ্যা।" },
+    { id: "m1-6", sub: "math", paper: "1", ch: 9, title: "যোগজীকরণের মৌলিক সূত্র", body: "$$\\int x^n \\, dx = \\frac{x^{n+1}}{n+1} + C$$", note: "যেখানে $n \\neq -1$ এবং $C$ সমাকলন ধ্রুবক।" },
+
+    // উচ্চতর গণিত ২য় পত্র
+    { id: "m2-1", sub: "math", paper: "2", ch: 2, title: "জটিল সংখ্যার মডুলাস ও আর্গুমেন্ট", body: "$$r = |z| = \\sqrt{x^2 + y^2}, \\quad \\theta = \\tan^{-1}\\left(\\frac{y}{x}\\right)$$", note: "$z = x + iy$ জটিল সংখ্যার জন্য।" },
+    { id: "m2-2", sub: "math", paper: "2", ch: 3, title: "দ্বিঘাত সমীকরণের মূল ও সহগ সম্পর্ক", body: "$$\\alpha + \\beta = -\\frac{b}{a}, \\quad \\alpha\\beta = \\frac{c}{a}$$", note: "$ax^2 + bx + c = 0$ সমীকরণের মূলদ্বয় $\\alpha, \\beta$ হলে।" },
+    { id: "m2-3", sub: "math", paper: "2", ch: 5, title: "পরাবৃত্তের প্রমিত সমীকরণ", body: "$$y^2 = 4ax$$", note: "উপকেন্দ্র $(a, 0)$ এবং নিয়ামক রেখার সমীকরণ $x = -a$।" },
+
+    // পদার্থবিজ্ঞান ১ম পত্র
+    { id: "p1-1", sub: "physics", paper: "1", ch: 1, title: "দুইটি ভেক্টরের লব্ধির মান", body: "$$R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\alpha}$$", note: "$P$ ও $Q$ ভেক্টরদ্বয়ের মধ্যবর্তী কোণ $\\alpha$।" },
+    { id: "p1-2", sub: "physics", paper: "1", ch: 2, title: "প্রাসের সর্বাধিক উচ্চতা ও পাল্লা", body: "$$H = \\frac{v_0^2 \\sin^2\\theta_0}{2g}, \\quad R = \\frac{v_0^2 \\sin 2\\theta_0}{g}$$", note: "নিক্ষেপণ বেগ $v_0$ এবং নিক্ষেপণ কোণ $\\theta_0$।" },
+    { id: "p1-3", sub: "physics", paper: "1", ch: 3, title: "কৌণিক ভরবেগ ও জড়তার ভ্রামক", body: "$$L = I\\omega, \\quad \\tau = I\\alpha$$", note: "$I$ = জড়তার ভ্রামক, $\\omega$ = কৌণিক বেগ, $\\tau$ = টর্ক।" },
+    { id: "p1-4", sub: "physics", paper: "1", ch: 5, title: "মুক্তিবেগ (Escape Velocity)", body: "$$v_e = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2gR}$$", note: "পৃথিবীর ক্ষেত্রে মুক্তিবেগ প্রায় $11.2 \\text{ km/s}$।" },
+    { id: "p1-5", sub: "physics", paper: "1", ch: 7, title: "সরল দোলকের দোলনকাল", body: "$$T = 2\\pi \\sqrt{\\frac{L}{g}}$$", note: "$L$ = কার্যকরী দৈর্ঘ্য, $g$ = অভিকর্ষজ ত্বরণ।" },
+
+    // পদার্থবিজ্ঞান ২য় পত্র
+    { id: "p2-1", sub: "physics", paper: "2", ch: 0, title: "তাপগতিবিদ্যার ১ম সূত্র", body: "$$dQ = dU + dW$$", note: "$dQ$ = সরবরাহকৃত তাপ, $dU$ = অভ্যন্তরীণ শক্তির পরিবর্তন, $dW$ = কৃতকাজ।" },
+    { id: "p2-2", sub: "physics", paper: "2", ch: 1, title: "কুলম্বের সূত্র", body: "$$F = \\frac{1}{4\\pi\\epsilon_0} \\frac{q_1 q_2}{r^2}$$", note: "শূন্য মাধ্যমে $\\frac{1}{4\\pi\\epsilon_0} = 9 \\times 10^9 \\text{ N}\\cdot\\text{m}^2\\text{C}^{-2}$।" },
+    { id: "p2-3", sub: "physics", paper: "2", ch: 2, title: "ওহমের সূত্র ও রোধের সূত্র", body: "$$V = IR, \\quad R = \\rho \\frac{L}{A}$$", note: "$\\rho$ = আপেক্ষিক রোধ, $L$ = দৈর্ঘ্য, $A$ = প্রস্থচ্ছেদের ক্ষেত্রফল।" },
+    { id: "p2-4", sub: "physics", paper: "2", ch: 7, title: "আইনস্টাইনের ভর-শক্তি সমীকরণ",
